@@ -1,0 +1,155 @@
+# CS611 Games Project – Sliding Puzzle (A1) & Dots and Boxes (A2)
+
+This repository contains the implementation for **Assignment I (Sliding Puzzle)** and **Assignment II (Dots and Boxes)**, extended with **object-oriented design**, **MVC structure**, and **optional GUI**.
+Both assignments are integrated into one project with a unified menu. The system supports **Terminal play** and **Graphical play**.
+
+---
+
+## Project Structure
+cs611-games/
+├─ Main.java # Entry point
+├─ engine/ # Common engine framework
+│ ├─ Game.java # Game interface
+│ ├─ TextUI.java # Terminal I/O + colors
+│ └─ Menu.java # Unified text menu
+├─ common/
+│ └─ Player.java # Player representation
+├─ a1/ # Assignment 1 – Sliding Puzzle
+│ ├─ Piece.java
+│ ├─ Tile.java
+│ ├─ Board.java
+│ ├─ Randomizer.java
+│ └─ SlidingPuzzleGame.java
+├─ a2/ # Assignment 2 – Dots and Boxes
+│ ├─ DBGrid.java
+│ ├─ DBMove.java
+│ ├─ DotsAndBoxesGame.java
+│ ├─ Rules.java
+│ ├─ Level.java # AI difficulty enum
+│ ├─ Bot.java # AI interface
+│ ├─ BotFactory.java
+│ └─ HeuristicBot.java # AI implementation
+└─ gui/ # GUI version
+├─ base/BaseFrame.java
+├─ a1/A1Frame.java
+├─ a2/A2Frame.java
+├─ a2/A2Controller.java
+├─ a2/A2View.java
+└─ GUIMenu.java
+
+
+---
+
+## How to Run
+
+### Compile (from project root)
+```bash
+# with src/ folder
+javac -d out -cp src src/**/*.java
+java -cp out Main
+
+Choose Terminal Menu → play Sliding Puzzle or Dots & Boxes in terminal.
+
+Choose GUI Menu → open graphical interface with buttons.
+
+Game Modes
+A1 – Sliding Puzzle
+
+Choose puzzle size (3×3 … 10×10).
+
+Board is randomized using “blank-tile walk” (always solvable).
+
+Input: number of tile to move.
+Output: updated board until solved.
+
+A2 – Dots & Boxes
+
+Choose board size (2×2, 3×3, custom).
+
+Modes:
+Human vs Human
+Human vs AI
+AI vs AI
+
+Input (Terminal):
+H r c → horizontal edge at (r,c)
+V r c → vertical edge at (r,c)
+q → quit
+
+Output: board rendering + scores.
+
+AI Algorithm
+Easy
+Random legal edge.
+
+Mid
+If any move immediately completes a box → take it.
+Otherwise avoid creating “3-edge boxes”.
+Otherwise random safe move.
+
+Hard
+Same as Mid, but with better heuristics:
+Prefer moves that extend capture chains.
+Border preference (lower risk).
+Minimize giving opponent 3-edge boxes.
+The AI is encapsulated in Bot interface, so adding new strategies is easy.
+
+Key Classes & Methods
+engine
+Game: interface with start(), getName().
+Menu: top-level terminal menu.
+TextUI: colorful input/output helpers.
+
+a1
+Board: state of puzzle, legal moves, victory check.
+Randomizer: solvable shuffling by simulating blank moves.
+SlidingPuzzleGame: game loop.
+
+a2
+DBGrid: board state (edges, owners, scores).
+applyEdge(move, player)
+hasHEdge/hasVEdge
+render() for terminal.
+DBMove: one edge move.
+DotsAndBoxesGame: terminal loop.
+Bot/HeuristicBot: AI decision.
+Rules: board size and rule extensions.
+
+gui
+BaseFrame: common JFrame wrapper.
+A2Controller: MVC controller, integrates human + AI + timer loop.
+A2View: draws the board and edges.
+A2Frame: top panel with size/mode/difficulty selectors.
+
+Input & Output Examples
+Terminal (Dots & Boxes)
++   +   +   +
+
++   +   +   +
+
+Scores: P1=0  P2=0
+P1 turn. Enter: H r c or V r c
+> H 0 0
+
+GUI
+Left click edges to draw.
+Mode selectors: choose Human vs Human / Human vs AI / AI vs AI.
+AI vs AI auto-plays with ~300ms interval.
+
+Design & Extra Points
+Object-Oriented Design: clear separation (engine/common/a1/a2/gui).
+Scalability: adding new games only requires a new Game implementation.
+Extendibility: AI levels are plug-ins of Bot.
+Reusability: DBGrid shared by Terminal and GUI.
+MVC: GUI follows Model–View–Controller.
+Error Handling: invalid inputs handled gracefully.
+Solvable Puzzle Guarantee: Randomizer uses blank-tile walk.
+
+Future Work
+Smarter AI with Minimax or MCTS.
+GUI animations and sounds.
+Online multiplayer support.
+
+References
+Course slides and assignment specs.
+Java 8 official documentation.
